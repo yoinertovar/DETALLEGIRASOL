@@ -1,0 +1,514 @@
+/* ===== IMPORTACIÓN DE FUENTES ===== */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===== RESET Y CONFIGURACIÓN BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== ANIMACIONES KEYFRAMES ===== */
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px) rotate(0deg); 
+    }
+    50% { 
+        transform: translateY(-20px) rotate(5deg); 
+    }
+}
+
+@keyframes petalGlow {
+    0%, 100% {
+        filter: brightness(1) saturate(1);
+        transform: scale(1);
+    }
+    50% {
+        filter: brightness(1.2) saturate(1.3);
+        transform: scale(1.05);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% { 
+        opacity: 0; 
+        transform: scale(0) rotate(0deg); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1) rotate(180deg); 
+    }
+}
+
+@keyframes petalsFloat {
+    0% { 
+        transform: translateY(100vh) rotate(0deg); 
+        opacity: 0; 
+    }
+    10% { 
+        opacity: 1; 
+    }
+    90% { 
+        opacity: 1; 
+    }
+    100% { 
+        transform: translateY(-100vh) rotate(360deg); 
+        opacity: 0; 
+    }
+}
+
+@keyframes sunflowerRotate {
+    0% { 
+        transform: rotate(0deg) scale(1); 
+    }
+    25% { 
+        transform: rotate(90deg) scale(1.1); 
+    }
+    50% { 
+        transform: rotate(180deg) scale(1.2); 
+    }
+    75% { 
+        transform: rotate(270deg) scale(1.1); 
+    }
+    100% { 
+        transform: rotate(360deg) scale(1); 
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { 
+        box-shadow: 0 0 20px rgba(255, 193, 7, 0.5),
+                   0 0 40px rgba(255, 193, 7, 0.3),
+                   0 0 60px rgba(255, 193, 7, 0.2);
+    }
+    50% { 
+        box-shadow: 0 0 30px rgba(255, 193, 7, 0.8),
+                   0 0 60px rgba(255, 193, 7, 0.5),
+                   0 0 90px rgba(255, 193, 7, 0.3);
+    }
+}
+
+@keyframes slideInFromLeft {
+    0% { 
+        transform: translateX(-100%) scale(0.8); 
+        opacity: 0; 
+    }
+    100% { 
+        transform: translateX(0) scale(1); 
+        opacity: 1; 
+    }
+}
+
+@keyframes slideInFromRight {
+    0% { 
+        transform: translateX(100%) scale(0.8); 
+        opacity: 0; 
+    }
+    100% { 
+        transform: translateX(0) scale(1); 
+        opacity: 1; 
+    }
+}
+
+@keyframes fadeInUp {
+    0% { 
+        transform: translateY(50px); 
+        opacity: 0; 
+    }
+    100% { 
+        transform: translateY(0); 
+        opacity: 1; 
+    }
+}
+
+@keyframes videoReveal {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.3) rotateY(90deg);
+        filter: blur(10px);
+    }
+    50% { 
+        opacity: 0.5; 
+        transform: scale(0.7) rotateY(45deg);
+        filter: blur(5px);
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1) rotateY(0deg);
+        filter: blur(0px);
+    }
+}
+
+@keyframes gradientShift {
+    0% { 
+        background-position: 0% 50%; 
+    }
+    50% { 
+        background-position: 100% 50%; 
+    }
+    100% { 
+        background-position: 0% 50%; 
+    }
+}
+
+/* ===== CLASES DE ANIMACIÓN ===== */
+.sunflower-container {
+    animation: float 3s ease-in-out infinite;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+}
+
+.sunflower-container:hover {
+    animation: sunflowerRotate 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 25px rgba(255, 193, 7, 0.9));
+    transform: scale(1.1);
+}
+
+.sunflower-emoji {
+    animation: petalGlow 4s ease-in-out infinite;
+    transition: all 0.3s ease;
+    display: block;
+    line-height: 1;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.sunflower-emoji:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2) saturate(1.3);
+}
+
+/* Efecto de brillo alrededor del girasol */
+.sunflower-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, 
+        rgba(255, 193, 7, 0.2) 0%, 
+        rgba(255, 165, 0, 0.1) 30%, 
+        transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.sunflower-container:hover::before {
+    opacity: 1;
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Partículas que salen del girasol al hacer hover */
+.sunflower-container::after {
+    content: '✨';
+    position: absolute;
+    top: 10%;
+    right: 10%;
+    font-size: 1.2rem;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.sunflower-container:hover::after {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+    animation: sparkleFloat 2s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+    0%, 100% { 
+        transform: scale(1) rotate(0deg) translateY(0); 
+        opacity: 0.7;
+    }
+    50% { 
+        transform: scale(1.2) rotate(180deg) translateY(-10px); 
+        opacity: 1;
+    }
+}
+
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    border-radius: 50%;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.petal {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(ellipse at center, #FFD700 30%, #FFA500 70%);
+    border-radius: 50% 0 50% 0;
+    animation: petalsFloat 8s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gradient-bg {
+    background: linear-gradient(135deg, 
+        #667eea 0%, 
+        #764ba2 25%, 
+        #f093fb 50%, 
+        #f5576c 75%, 
+        #4facfe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+.video-container {
+    animation: videoReveal 1.5s ease-out forwards;
+}
+
+.slide-left {
+    animation: slideInFromLeft 0.8s ease-out forwards;
+}
+
+.slide-right {
+    animation: slideInFromRight 0.8s ease-out forwards;
+}
+
+.fade-up {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.glow-pulse {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* ===== EFECTOS ESPECIALES ===== */
+.text-gradient {
+    background: linear-gradient(45deg, #FFD700, #FFA500, #FF6B35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.glass-morphism {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== RESPONSIVIDAD ===== */
+/* Tablets y pantallas medianas */
+@media (max-width: 768px) {
+    .sunflower {
+        width: 140px !important;
+        height: 140px !important;
+    }
+    
+    .sparkle {
+        width: 5px;
+        height: 5px;
+    }
+    
+    .petal {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* Móviles grandes */
+@media (max-width: 640px) {
+    .sunflower-center {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .sunflower-petal {
+        width: 8px;
+        height: 26px;
+    }
+    
+    .sunflower-stem {
+        width: 5px;
+        height: 35px;
+    }
+    
+    .sunflower-leaf {
+        width: 14px;
+        height: 8px;
+    }
+    .sunflower {
+        width: 120px !important;
+        height: 120px !important;
+    }
+    
+    .sparkle {
+        width: 4px;
+        height: 4px;
+    }
+    
+    .petal {
+        width: 14px;
+        height: 14px;
+    }
+    
+    /* Reducir intensidad de animaciones en móviles */
+    .sunflower {
+        animation-duration: 4s;
+    }
+    
+    .gradient-bg {
+        animation-duration: 20s;
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 480px) {
+    .sunflower-center {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .sunflower-petal {
+        width: 7px;
+        height: 22px;
+    }
+    
+    .sunflower-stem {
+        width: 4px;
+        height: 30px;
+    }
+    
+    .sunflower-leaf {
+        width: 12px;
+        height: 7px;
+    }
+    .sunflower {
+        width: 100px !important;
+        height: 100px !important;
+    }
+    
+    .sparkle {
+        width: 3px;
+        height: 3px;
+    }
+    
+    .petal {
+        width: 12px;
+        height: 12px;
+    }
+}
+
+/* Móviles muy pequeños */
+@media (max-width: 360px) {
+    .sunflower {
+        width: 90px !important;
+        height: 90px !important;
+    }
+    
+    /* Ajustar padding para pantallas muy pequeñas */
+    .glass-morphism {
+        padding: 1rem !important;
+    }
+}
+
+/* ===== OPTIMIZACIONES DE RENDIMIENTO ===== */
+/* Reducir efectos en dispositivos con menos potencia */
+@media (prefers-reduced-motion: reduce) {
+    .sunflower,
+    .sparkle,
+    .petal,
+    .gradient-bg,
+    .video-container,
+    .slide-left,
+    .slide-right,
+    .fade-up,
+    .glow-pulse {
+        animation-duration: 0.5s;
+        animation-iteration-count: 1;
+    }
+    
+    .sunflower:hover {
+        animation: none;
+        transform: scale(1.05);
+    }
+}
+
+/* ===== MODO OSCURO ===== */
+@media (prefers-color-scheme: dark) {
+    .glass-morphism {
+        background: rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* ===== ORIENTACIÓN ===== */
+@media (orientation: landscape) and (max-height: 600px) {
+    .sunflower {
+        width: 80px !important;
+        height: 80px !important;
+    }
+    
+    /* Ajustar spacing en landscape */
+    .mb-8 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .mb-12 {
+        margin-bottom: 1.5rem !important;
+    }
+}
+
+/* ===== MEJORAS PARA ACCESIBILIDAD ===== */
+/* Aumentar contraste para mejor legibilidad */
+.text-white {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.text-yellow-300 {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Mejor focus para navegación por teclado */
+.sunflower-container:focus,
+button:focus {
+    outline: 3px solid rgba(255, 193, 7, 0.8);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+/* Indicador visual para interactividad */
+.sunflower-container {
+    cursor: pointer;
+    position: relative;
+}
+
+.sunflower-container:focus {
+    animation: none;
+    transform: scale(1.05);
+}
+
+/* Reducir movimiento para usuarios sensibles */
+@media (prefers-reduced-motion: reduce) {
+    .sunflower-container,
+    .sunflower-emoji,
+    .sparkle,
+    .petal,
+    .gradient-bg {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .sunflower-container:hover {
+        transform: scale(1.02);
+        filter: brightness(1.1);
+    }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Virtual Especial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center relative">
+    <!-- Partículas flotantes de pétalos -->
+    <div id="petals-container"></div>
+    
+    <!-- Partículas brillantes -->
+    <div id="sparkles-container" class="fixed inset-0 pointer-events-none z-10"></div>
+
+    <!-- Contenedor principal -->
+    <div class="relative z-20 w-full max-w-4xl mx-auto p-4">
+        <!-- Pantalla inicial con girasol -->
+        <div id="sunflower-screen" class="text-center">
+            <!-- Título principal -->
+            <h1 class="text-4xl md:text-6xl font-bold text-gradient mb-8 slide-left" style="font-family: 'Dancing Script', cursive;">
+                Un Detalle Especial Para Ti
+            </h1>
+            
+            <!-- Subtitle -->
+            <p class="text-white text-lg md:text-xl mb-12 slide-right opacity-90">
+                Toca el girasol para descubrir tu sorpresa ✨
+            </p>
+            
+            <!-- Girasol interactivo -->
+            <div class="flex justify-center mb-8 fade-up">
+                <div class="sunflower-container relative cursor-pointer" 
+                     onclick="revealVideo()">
+                    <!-- Emoji del girasol -->
+                    <div class="sunflower-emoji text-8xl md:text-9xl lg:text-[10rem] select-none">
+                        🌻
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mensaje de instrucción -->
+            <div class="glass-morphism rounded-2xl p-6 md:p-8 max-w-md mx-auto fade-up">
+                <p class="text-white text-base md:text-lg leading-relaxed">
+                    🌻 Este girasol tiene algo muy especial guardado para ti. 
+                    <br><br>
+                    <span class="text-yellow-300 font-semibold">¡Haz clic y descubre la magia!</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Pantalla del video (oculta inicialmente) -->
+        <div id="video-screen" class="hidden text-center">
+            <!-- Título del video -->
+            <h2 class="text-3xl md:text-5xl font-bold text-gradient mb-6" style="font-family: 'Dancing Script', cursive;">
+                Tu Sorpresa Especial 💖
+            </h2>
+            
+            <!-- Contenedor del video -->
+            <div class="glass-morphism rounded-3xl p-4 md:p-8 mb-8 video-container">
+                <div class="relative w-full max-w-3xl mx-auto">
+                    <!-- AQUÍ VA TU VIDEO - Reemplaza el src con tu URL -->
+                    <video 
+                        id="special-video"
+                        class="w-full h-auto rounded-2xl shadow-2xl"
+                        autoplay 
+                        poster="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMzMzIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiNmZmYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuMzVlbSI+VHUgVmlkZW8gRXNwZWNpYWwgQXF1w608L3RleHQ+PC9zdmc+"
+                    >
+                        <!-- REEMPLAZA ESTA URL CON LA DE TU VIDEO -->
+                        <source src="k.mp4" type="video/mp4">
+                        <!-- Fallback para diferentes formatos -->
+                        <source src="TU_VIDEO_AQUI.webm" type="video/webm">
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+                </div>
+            </div>
+            
+            <!-- Mensaje final -->
+            <div class="glass-morphism rounded-2xl p-6 md:p-8 max-w-2xl mx-auto">
+                <p class="text-white text-lg md:text-xl leading-relaxed mb-4">
+                    ✨ Espero que este pequeño detalle te haga sonreír ✨
+                </p>
+                <p class="text-yellow-300 font-medium">
+                    💕Con todo mi cariño 💕
+                </p>
+                <p class="text-yellow-300 font-medium">
+                "Que pelaito tan fastidiosooooo"
+                </p>
+                <!-- Botón para volver -->
+                <button 
+                    onclick="resetToSunflower()" 
+                    class="mt-6 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-8 py-3 rounded-full font-semibold hover:from-yellow-500 hover:to-orange-600 transform hover:scale-105 transition-all duration-300 shadow-lg"
+                >
+                    🌻 Ver de nuevo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
